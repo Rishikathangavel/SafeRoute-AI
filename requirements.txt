@@ -4,5 +4,5 @@ requests
 python-dotenv
 pymysql
 cryptography
-
+gunicorn
 pyopenssl
