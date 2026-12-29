@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block head %}<form method="post" action="/logout"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button>Log out</button></form>{% endblock %}
+{% block body %}<div class="wrap"><div class="card"><h2>Admin portal</h2><p>Users: {{ users|length }} | Journeys: {{ journeys }} | Recent SOS alerts: {{ events|length }}</p></div>
+<div class="card"><h2>Users</h2><table><tr><th>Name<th>Email<th>Phone<th>Address</tr>{% for u in users %}{% set p = profiles.get(u.id) %}<tr><td>{{ u.name }}<td>{{ u.email }}<td>{{ p.phone if p }}<td>{{ p.address if p }}</tr>{% endfor %}</table></div>
+<div class="card"><h2>SOS alerts</h2><table>{% for e in events %}<tr><td>{{ e.created.strftime('%d %b %H:%M') }}<td>{{ names.get(e.user_id) }}<td>{{ e.location }}</tr>{% else %}<tr><td>No alerts yet.</tr>{% endfor %}</table></div></div>{% endblock %}
