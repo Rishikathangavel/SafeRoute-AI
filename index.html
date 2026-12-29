@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block head %}<form method="post" action="/logout"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button>Log out</button></form>{% endblock %}
+{% block body %}<nav><a href="#routes">🛣️ Routes</a><a href="#nearby">📍 Nearby</a><a href="#chat">💬 Chat</a><a href="#contacts">🚨 Contacts</a><a href="#profile">👤 Profile</a></nav>
+<main><aside>
+<div class="page" id="routes">
+<form id="fromform" class="card"><input id="from" placeholder="From (or tap the map)"><button>Set start</button> <button type="button" id="usegps">Use GPS</button><div id="starts"></div><small id="acc"></small></form>
+<form id="search" class="card"><input id="q" placeholder="To: e.g. Karur" required><button>Find routes</button><div id="places"></div></form>
+<div class="card"><div id="result">Search a destination.</div><div id="weather"></div></div></div>
+<div class="page card" id="nearby"><select id="cat"></select><select id="radius"><option value="1000">1 km</option><option value="3000" selected>3 km</option><option value="5000">5 km</option></select><button id="near">Around me</button> <button id="along">Along route</button> <button id="score">Safety check</button><p id="safety"></p><ul id="list"></ul></div>
+<div class="page card" id="chat"><div id="log"><p>Hi {{ user.name }}! Ask for hospital, petrol, restroom or “route to Karur”.</p></div><form id="chatform"><input id="msg" placeholder="Type here"><button type="button" id="mic">🎤</button><button>Send</button></form></div>
+<div class="page card" id="contacts"><h2>Safety tools</h2><button id="share">Share my location</button>
+<p><select id="mins"><option value="10">10 min</option><option value="30">30 min</option><option value="60">60 min</option></select> <button id="timer">Start check-in timer</button> <button id="safe" hidden>I am safe</button></p><p id="count"></p><h2>Emergency contacts</h2>{% for c in contacts %}<form method="post" action="/contacts/{{ c.id }}/delete"><b>{{ c.name }}</b> {{ c.phone }} {{ c.email or '' }} <input type="hidden" name="csrf" value="{{ session.csrf }}"><button>Remove</button></form>{% endfor %}
+<form method="post" action="/contacts"><input type="hidden" name="csrf" value="{{ session.csrf }}"><input name="name" placeholder="Name" required><input name="phone" placeholder="+919876543210" required><input name="email" type="email" placeholder="Email for SOS"><button>Add contact</button></form></div>
+<div class="page card" id="profile"><form method="post" action="/profile"><input type="hidden" name="csrf" value="{{ session.csrf }}"><h2>{{ user.name }}</h2><input name="phone" placeholder="Your phone" value="{{ profile.phone if profile }}" required><input name="address" placeholder="Address" value="{{ profile.address if profile }}" required><select name="vehicle">{% for v in ['Bike','Car','Bus','Other'] %}<option {{ 'selected' if profile and profile.vehicle==v }}>{{ v }}</option>{% endfor %}</select><button>Save profile</button></form>
+<h2>Recent journeys</h2>{% for j in journeys %}<p>{{ j.destination }}<br><small>{{ j.km }} km, {{ j.minutes }} min</small></p>{% else %}<p>No journeys yet.</p>{% endfor %}</div>
+</aside><section><div id="map"></div><button id="sos">SOS</button><div id="sosbox" class="card" hidden></div></section></main>
+{% if not profile %}<script>location.hash="profile"</script>{% endif %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="/static/app.js"></script>{% endblock %}
