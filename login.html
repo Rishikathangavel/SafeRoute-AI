@@ -1,9 +1,0 @@
-{% extends "base.html" %}{% block body %}
-<form method="post" class="card auth">
-<input type="hidden" name="csrf" value="{{ session.csrf }}">
-<input name="name" placeholder="Name (for new account)">
-<input name="email" type="email" placeholder="Email" required>
-<input name="password" type="password" placeholder="Password" required>
-<button name="action" value="login">Log in</button>
-<button name="action" value="register">Create account</button>
-</form>{% endblock %}
